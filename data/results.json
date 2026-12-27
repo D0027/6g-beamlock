@@ -1,0 +1,317 @@
+{
+  "config": {
+    "FC": 28000000000.0,
+    "BW": 400000000.0,
+    "N_ANT": 32,
+    "N_BEAM": 64,
+    "N_PROBE": 8,
+    "N_SUB": 16,
+    "P_TX": 30.0,
+    "G_UE": 5.0,
+    "NF": 7.0,
+    "H_BS": 8.0,
+    "H_UE": 1.5,
+    "DT": 0.1,
+    "STEPS": 40,
+    "HIST": 8,
+    "AHEAD": 5,
+    "GPS_STD": 2.0,
+    "MEAS_STD": 1.0,
+    "N_VEH": 6,
+    "VEH_LOSS": 15.0,
+    "T_BEAM_MS": 0.125,
+    "T_FRAME_MS": 20.0,
+    "N_TRAIN": 9000,
+    "N_VAL": 800,
+    "N_TEST": 1500,
+    "N_NEW": 2000,
+    "EPOCHS": 25,
+    "BATCH": 512
+  },
+  "smoke": false,
+  "device": "cuda",
+  "torch": "2.11.0+cu130",
+  "python": "3.13.16",
+  "windows": {
+    "train": 252000,
+    "test": 42000
+  },
+  "blocked_pct": 33.84,
+  "median_best_snr_db": 36.02,
+  "test": [
+    {
+      "method": "gru_pos top-3",
+      "top1": 0.6805,
+      "within_3db": 0.8624,
+      "snr_loss_mean_db": 1.9402,
+      "snr_loss_p95_db": 14.3733,
+      "measurements": 3,
+      "throughput": 10.1253
+    },
+    {
+      "method": "gru_fusion top-3",
+      "top1": 0.7787,
+      "within_3db": 0.9628,
+      "snr_loss_mean_db": 0.547,
+      "snr_loss_p95_db": 2.1713,
+      "measurements": 11,
+      "throughput": 10.0349
+    },
+    {
+      "method": "gru_fusion top-5",
+      "top1": 0.7993,
+      "within_3db": 0.9831,
+      "snr_loss_mean_db": 0.3133,
+      "snr_loss_p95_db": 1.4626,
+      "measurements": 13,
+      "throughput": 9.9645
+    },
+    {
+      "method": "gru_fusion top-1",
+      "top1": 0.6396,
+      "within_3db": 0.8532,
+      "snr_loss_mean_db": 1.9007,
+      "snr_loss_p95_db": 12.2386,
+      "measurements": 9,
+      "throughput": 9.7979
+    },
+    {
+      "method": "lookup table top-3",
+      "top1": 0.5908,
+      "within_3db": 0.7637,
+      "snr_loss_mean_db": 3.8617,
+      "snr_loss_p95_db": 22.848,
+      "measurements": 3,
+      "throughput": 9.5222
+    },
+    {
+      "method": "hierarchical sweep",
+      "top1": 0.7985,
+      "within_3db": 0.9889,
+      "snr_loss_mean_db": 0.2403,
+      "snr_loss_p95_db": 1.4561,
+      "measurements": 20,
+      "throughput": 9.5163
+    },
+    {
+      "method": "mlp_pos top-3",
+      "top1": 0.573,
+      "within_3db": 0.758,
+      "snr_loss_mean_db": 3.9891,
+      "snr_loss_p95_db": 23.0693,
+      "measurements": 3,
+      "throughput": 9.4925
+    },
+    {
+      "method": "GPS extrapolated top-3",
+      "top1": 0.4069,
+      "within_3db": 0.5248,
+      "snr_loss_mean_db": 8.5184,
+      "snr_loss_p95_db": 25.7379,
+      "measurements": 3,
+      "throughput": 8.3554
+    },
+    {
+      "method": "GPS geometry top-3",
+      "top1": 0.3601,
+      "within_3db": 0.4684,
+      "snr_loss_mean_db": 9.6537,
+      "snr_loss_p95_db": 26.2964,
+      "measurements": 3,
+      "throughput": 7.9873
+    },
+    {
+      "method": "exhaustive sweep",
+      "top1": 0.8125,
+      "within_3db": 0.9971,
+      "snr_loss_mean_db": 0.1736,
+      "snr_loss_p95_db": 1.1686,
+      "measurements": 64,
+      "throughput": 6.5363
+    },
+    {
+      "method": "last best beam",
+      "top1": 0.3064,
+      "within_3db": 0.5048,
+      "snr_loss_mean_db": 7.7864,
+      "snr_loss_p95_db": 27.3173,
+      "measurements": 64,
+      "throughput": 5.0963
+    }
+  ],
+  "blocked_top3": {
+    "line of sight | hierarchical sweep": 0.9953,
+    "line of sight | GPS geometry top-3": 0.6291,
+    "line of sight | GPS extrapolated top-3": 0.7201,
+    "line of sight | lookup table top-3": 0.7115,
+    "line of sight | mlp_pos top-3": 0.7081,
+    "line of sight | gru_pos top-3": 0.8349,
+    "line of sight | gru_fusion top-3": 0.9717,
+    "blocked | hierarchical sweep": 0.9765,
+    "blocked | GPS geometry top-3": 0.1542,
+    "blocked | GPS extrapolated top-3": 0.143,
+    "blocked | lookup table top-3": 0.8658,
+    "blocked | mlp_pos top-3": 0.8556,
+    "blocked | gru_pos top-3": 0.9163,
+    "blocked | gru_fusion top-3": 0.9452
+  },
+  "adaptive": [
+    {
+      "target": 0.5,
+      "measurements": 9.4738,
+      "within_3db": 0.9164,
+      "throughput": 10.0045
+    },
+    {
+      "target": 0.7,
+      "measurements": 10.1351,
+      "within_3db": 0.9543,
+      "throughput": 10.0849
+    },
+    {
+      "target": 0.8,
+      "measurements": 10.6049,
+      "within_3db": 0.9687,
+      "throughput": 10.0984
+    },
+    {
+      "target": 0.9,
+      "measurements": 11.3284,
+      "within_3db": 0.982,
+      "throughput": 10.0925
+    },
+    {
+      "target": 0.95,
+      "measurements": 12.1147,
+      "within_3db": 0.9882,
+      "throughput": 10.0612
+    }
+  ],
+  "robustness": {
+    "GPS geometry top-3 @ 0m": 0.5042,
+    "GPS extrapolated top-3 @ 0m": 0.6883,
+    "lookup table top-3 @ 0m": 0.7905,
+    "mlp_pos top-3 @ 0m": 0.7839,
+    "gru_pos top-3 @ 0m": 0.9403,
+    "gru_fusion top-3 @ 0m": 0.9698,
+    "GPS geometry top-3 @ 1m": 0.4919,
+    "GPS extrapolated top-3 @ 1m": 0.6184,
+    "lookup table top-3 @ 1m": 0.784,
+    "mlp_pos top-3 @ 1m": 0.7795,
+    "gru_pos top-3 @ 1m": 0.9138,
+    "gru_fusion top-3 @ 1m": 0.9683,
+    "GPS geometry top-3 @ 2m": 0.4703,
+    "GPS extrapolated top-3 @ 2m": 0.5299,
+    "lookup table top-3 @ 2m": 0.7635,
+    "mlp_pos top-3 @ 2m": 0.7592,
+    "gru_pos top-3 @ 2m": 0.863,
+    "gru_fusion top-3 @ 2m": 0.9624,
+    "GPS geometry top-3 @ 4m": 0.4183,
+    "GPS extrapolated top-3 @ 4m": 0.4144,
+    "lookup table top-3 @ 4m": 0.6996,
+    "mlp_pos top-3 @ 4m": 0.6986,
+    "gru_pos top-3 @ 4m": 0.7611,
+    "gru_fusion top-3 @ 4m": 0.9402,
+    "GPS geometry top-3 @ 8m": 0.3438,
+    "GPS extrapolated top-3 @ 8m": 0.3129,
+    "lookup table top-3 @ 8m": 0.5489,
+    "mlp_pos top-3 @ 8m": 0.5828,
+    "gru_pos top-3 @ 8m": 0.618,
+    "gru_fusion top-3 @ 8m": 0.8585
+  },
+  "airtime": {
+    "exhaustive sweep @ 5ms": 0.0,
+    "hierarchical sweep @ 5ms": 5.438,
+    "lookup table top-3 @ 5ms": 8.976,
+    "lookup table top-5 @ 5ms": 8.867,
+    "gru_pos top-3 @ 5ms": 9.545,
+    "gru_fusion top-3 @ 5ms": 7.812,
+    "gru_fusion top-5 @ 5ms": 7.321,
+    "exhaustive sweep @ 10ms": 2.179,
+    "hierarchical sweep @ 10ms": 8.157,
+    "lookup table top-3 @ 10ms": 9.34,
+    "lookup table top-5 @ 10ms": 9.5,
+    "gru_pos top-3 @ 10ms": 9.932,
+    "gru_fusion top-3 @ 10ms": 9.294,
+    "gru_fusion top-5 @ 10ms": 9.083,
+    "exhaustive sweep @ 20ms": 6.536,
+    "hierarchical sweep @ 20ms": 9.516,
+    "lookup table top-3 @ 20ms": 9.522,
+    "lookup table top-5 @ 20ms": 9.817,
+    "gru_pos top-3 @ 20ms": 10.125,
+    "gru_fusion top-3 @ 20ms": 10.035,
+    "gru_fusion top-5 @ 20ms": 9.965,
+    "exhaustive sweep @ 40ms": 8.715,
+    "hierarchical sweep @ 40ms": 10.196,
+    "lookup table top-3 @ 40ms": 9.613,
+    "lookup table top-5 @ 40ms": 9.975,
+    "gru_pos top-3 @ 40ms": 10.222,
+    "gru_fusion top-3 @ 40ms": 10.405,
+    "gru_fusion top-5 @ 40ms": 10.405,
+    "exhaustive sweep @ 80ms": 9.804,
+    "hierarchical sweep @ 80ms": 10.536,
+    "lookup table top-3 @ 80ms": 9.659,
+    "lookup table top-5 @ 80ms": 10.054,
+    "gru_pos top-3 @ 80ms": 10.27,
+    "gru_fusion top-3 @ 80ms": 10.591,
+    "gru_fusion top-5 @ 80ms": 10.625,
+    "exhaustive sweep @ 160ms": 10.349,
+    "hierarchical sweep @ 160ms": 10.706,
+    "lookup table top-3 @ 160ms": 9.681,
+    "lookup table top-5 @ 160ms": 10.094,
+    "gru_pos top-3 @ 160ms": 10.295,
+    "gru_fusion top-3 @ 160ms": 10.683,
+    "gru_fusion top-5 @ 160ms": 10.736
+  },
+  "transfer": [
+    {
+      "setting": "trained on site A only",
+      "trajectories": 0,
+      "within_3db": 0.5976,
+      "throughput": 7.9718
+    },
+    {
+      "setting": "fine-tuned from A",
+      "trajectories": 100,
+      "within_3db": 0.8871,
+      "throughput": 9.5453
+    },
+    {
+      "setting": "from scratch on B",
+      "trajectories": 100,
+      "within_3db": 0.5667,
+      "throughput": 8.2493
+    },
+    {
+      "setting": "fine-tuned from A",
+      "trajectories": 400,
+      "within_3db": 0.9215,
+      "throughput": 9.6488
+    },
+    {
+      "setting": "from scratch on B",
+      "trajectories": 400,
+      "within_3db": 0.8021,
+      "throughput": 9.1461
+    },
+    {
+      "setting": "fine-tuned from A",
+      "trajectories": 2000,
+      "within_3db": 0.9529,
+      "throughput": 9.7318
+    },
+    {
+      "setting": "from scratch on B",
+      "trajectories": 2000,
+      "within_3db": 0.877,
+      "throughput": 9.4516
+    },
+    {
+      "setting": "hierarchical sweep (no training)",
+      "trajectories": 0,
+      "within_3db": 0.9752,
+      "throughput": 9.2095
+    }
+  ],
+  "runtime_min": 12.45
+}
